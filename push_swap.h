@@ -69,17 +69,20 @@ typedef struct s_data
 	t_bench			bench;
 }					t_data;
 
+void				assign_index(t_list *stack_a);
+void				chunk_sort(t_data *ps);
+int					ft_lstsize(t_list *lst);
+int					is_sorted(t_list *stack);
+void				simple_sort(t_data *data);
+
 t_list				*ft_lstnew(int content);
 void				ft_lstadd_back(t_list **lst, t_list *new);
 void				swap(t_list **lst);
 void				rotate(t_list **lst);
 void				rev_rotate(t_list **lst);
 char				**ft_split(char const *s, char c);
-int					ft_lstsize(t_list *lst);
-int					is_sorted(t_list *stack);
 int					get_min_pos(t_list *stack);
 void				move_min_to_top(t_data *data);
-void				simple_sort(t_data *data);
 void				sort_three(t_data *data);
 void				sort_five(t_data *data);
 void				op_pa(t_data *ps, int print);

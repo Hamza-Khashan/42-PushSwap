@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stddef.h>
 
 static void	init_data(t_data *data)
 {
@@ -189,7 +190,18 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	data.bench.disorder = compute_disorder(data.a);
-	simple_sort(&data);
+	//-------------------------------------------
+	// here there is a new lines
+	if (!is_sorted(data.a))
+	{
+		if (data.size_a <= 5)
+			simple_sort(&data);
+		else
+			chunk_sort(&data);
+	}
+	//--------------------------------------------
+
+	// simple_sort(&data);
 	temp = data.a;
 	while (temp)
 	{
