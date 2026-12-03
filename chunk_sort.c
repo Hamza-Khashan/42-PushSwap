@@ -2,23 +2,19 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   chunk_sort.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+        
-	+:+     */
-/*   By: hkhashan <hkhashan@student.42.fr>          +#+  +:+      
-	+#+        */
-/*                                                +#+#+#+#+#+  
-	+#+           */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:04:19 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 14:04:19 by hkhashan         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:27:00 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-
 static int	get_max_pos(t_list *stack, int max_idx)
 {
-	int pos;
+	int	pos;
 
 	pos = 0;
 	while (stack)
@@ -33,7 +29,7 @@ static int	get_max_pos(t_list *stack, int max_idx)
 
 static void	push_to_b(t_data *ps, int range)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (ps->a)
@@ -56,7 +52,7 @@ static void	push_to_b(t_data *ps, int range)
 
 static void	push_back_to_a(t_data *ps)
 {
-	int pos;
+	int	pos;
 
 	while (ps->b)
 	{
@@ -77,7 +73,7 @@ static void	push_back_to_a(t_data *ps)
 
 void	chunk_sort(t_data *ps)
 {
-	int range;
+	int	range;
 
 	if (!ps || ps->size_a < 2 || is_sorted(ps->a))
 		return ;

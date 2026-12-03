@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhashan <hkhashan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 14:05:01 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/11/21 15:08:01 by hkhashan         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:22:25 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,9 +71,16 @@ typedef struct s_data
 
 void				assign_index(t_list *stack_a);
 void				chunk_sort(t_data *ps);
+void				radix_sort(t_data *data);
 int					ft_lstsize(t_list *lst);
 int					is_sorted(t_list *stack);
 void				simple_sort(t_data *data);
+double				compute_disorder(t_list *stack);
+int					parse_args(int argc, char **argv, t_data *data);
+int					has_duplicate(t_list *stack, int num);
+int					ft_atoi(const char *nptr, int *error);
+void				free_split(char **arr);
+void				free_stack(t_list **stack);
 
 t_list				*ft_lstnew(int content);
 void				ft_lstadd_back(t_list **lst, t_list *new);

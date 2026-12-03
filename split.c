@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hkhashan <hkhashan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 15:04:40 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/11/02 15:05:03 by hkhashan         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:25:04 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,17 +65,11 @@ static char	*allocate_word(char const *s, char c, size_t *i)
 	return (word);
 }
 
-char	**ft_split(char const *s, char c)
+static int	fill_words(char **result, char const *s, char c)
 {
 	size_t	i;
 	size_t	j;
-	char	**result;
 
-	if (!s)
-		return (NULL);
-	result = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
-	if (!result)
-		return (NULL);
 	i = 0;
 	j = 0;
 	while (s[i])
@@ -84,12 +78,26 @@ char	**ft_split(char const *s, char c)
 		{
 			result[j] = allocate_word(s, c, &i);
 			if (!result[j])
-				return (free_allocated_words(result, j), NULL);
+				return (free_allocated_words(result, j), 0);
 			j++;
 		}
 		else
 			i++;
 	}
 	result[j] = NULL;
+	return (1);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	char	**result;
+
+	if (!s)
+		return (NULL);
+	result = (char **)malloc(sizeof(char *) * (count_words(s, c) + 1));
+	if (!result)
+		return (NULL);
+	if (!fill_words(result, s, c))
+		return (NULL);
 	return (result);
 }
