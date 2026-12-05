@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:05:00 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:27:12 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/05 13:52:49 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,8 +51,8 @@ void	radix_sort(t_data *data)
 	if (!data || data->size_a < 2 || is_sorted(data->a))
 		return ;
 	if (data->size_a <= 5)
-		return (sort_five(data));
-	assign_index(data);
+		return (simple_sort(data));
+	assign_index(data->a);
 	max_bits = get_max_bits(data);
 	bit = 0;
 	while (bit < max_bits && !is_sorted(data->a))

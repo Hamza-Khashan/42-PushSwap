@@ -17,7 +17,8 @@ SRCS		= chunk_sort.c \
 			  sort_small.c \
 			  split.c \
 			  stack_primitives.c \
-			  swap_operations.c
+			  swap_operations.c \
+			  bench.c
 
 OBJS		= $(SRCS:.c=.o)
 HEADER		= push_swap.h

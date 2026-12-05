@@ -6,12 +6,11 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 14:08:37 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:22:53 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/05 13:53:19 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stddef.h>
 
 static void	init_data(t_data *data)
 {
@@ -62,36 +61,80 @@ double	compute_disorder(t_list *stack)
 	return (mistakes / total_pairs);
 }
 
-static void	sort_and_print(t_data *data)
+static void	select_and_sort(t_data *data)
 {
-	t_list	*temp;
-
-	data->bench.disorder = compute_disorder(data->a);
-	if (!is_sorted(data->a))
+	if (data->bench.mode == STRAT_SIMPLE || (data->bench.mode == STRAT_ADAPTIVE
+			&& data->bench.disorder < 0.2))
 	{
-		if (data->size_a <= 5)
+		data->bench.complexity = C_SIMPLE;
+		if (!is_sorted(data->a))
 			simple_sort(data);
-		else
+	}
+	else if (data->bench.mode == STRAT_MEDIUM
+		|| (data->bench.mode == STRAT_ADAPTIVE && data->bench.disorder < 0.5))
+	{
+		data->bench.complexity = C_MEDIUM;
+		if (!is_sorted(data->a))
 			chunk_sort(data);
 	}
-	temp = data->a;
-	while (temp)
+	else
 	{
-		printf("%d ", temp->content);
-		temp = temp->next;
+		data->bench.complexity = C_COMPLEX;
+		if (!is_sorted(data->a))
+			radix_sort(data);
 	}
 }
+
+static void	run_push_swap(t_data *data)
+{
+	data->bench.disorder = compute_disorder(data->a);
+	select_and_sort(data);
+	print_bench(data);
+}
+
+// static void	sort_and_print(t_data *data)
+// {
+// 	t_list	*temp;
+
+// 	data->bench.disorder = compute_disorder(data->a);
+// 	if (!is_sorted(data->a))
+// 	{
+// 		if (data->bench.disorder < 0.2)
+// 		{
+// 			data->bench.complexity = C_SIMPLE;
+// 			simple_sort(data);
+// 		}
+// 			else if (data->bench.disorder < 0.5)
+// 		{
+// 			data->bench.complexity = C_MEDIUM;
+// 			chunk_sort(data);
+// 		}
+// 		else
+// 		{
+// 			data->bench.complexity = C_COMPLEX;
+// 			radix_sort(data);
+// 		}
+// 	}
+// 	temp = data->a;
+// 	while (temp)
+// 	{
+// 		printf("%d ", temp->content);
+// 		temp = temp->next;
+// 	}
+// }
 
 int	main(int argc, char **argv)
 {
 	t_data	data;
+	int		status;
 
 	if (argc < 2)
 		return (0);
 	init_data(&data);
-	if (!parse_args(argc, argv, &data))
-		return (1);
-	sort_and_print(&data);
+	status = parse_args(argc, argv, &data);
+	if (status <= 0)
+		return (status < 0);
+	run_push_swap(&data);
 	free_stack(&data.a);
 	free_stack(&data.b);
 	return (0);

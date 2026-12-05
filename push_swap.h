@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 14:05:01 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:22:25 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/05 13:35:17 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ typedef struct s_data
 	int				size_b;
 	t_bench			bench;
 }					t_data;
+
+void				print_bench(t_data *data);
 
 void				assign_index(t_list *stack_a);
 void				chunk_sort(t_data *ps);

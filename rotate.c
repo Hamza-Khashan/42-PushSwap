@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 21:12:36 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 17:07:48 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/05 13:37:01 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	op_rr(t_data *ps, int print)
 {
 	if (!ps)
 		return ;
-	if ((!ps->a || !ps->a->next) && (!ps->b || !ps->b->next))
+	if ((!ps->a || !ps->a->next) || (!ps->b || !ps->b->next))
 		return ;
 	rotate(&ps->a);
 	rotate(&ps->b);
