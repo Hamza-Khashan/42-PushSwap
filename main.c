@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
+/*   By: hkhashan <hkhashan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 14:08:37 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/05 13:53:19 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/07 14:11:54 by hkhashan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,37 +91,6 @@ static void	run_push_swap(t_data *data)
 	select_and_sort(data);
 	print_bench(data);
 }
-
-// static void	sort_and_print(t_data *data)
-// {
-// 	t_list	*temp;
-
-// 	data->bench.disorder = compute_disorder(data->a);
-// 	if (!is_sorted(data->a))
-// 	{
-// 		if (data->bench.disorder < 0.2)
-// 		{
-// 			data->bench.complexity = C_SIMPLE;
-// 			simple_sort(data);
-// 		}
-// 			else if (data->bench.disorder < 0.5)
-// 		{
-// 			data->bench.complexity = C_MEDIUM;
-// 			chunk_sort(data);
-// 		}
-// 		else
-// 		{
-// 			data->bench.complexity = C_COMPLEX;
-// 			radix_sort(data);
-// 		}
-// 	}
-// 	temp = data->a;
-// 	while (temp)
-// 	{
-// 		printf("%d ", temp->content);
-// 		temp = temp->next;
-// 	}
-// }
 
 int	main(int argc, char **argv)
 {
