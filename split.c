@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 15:04:40 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:25:04 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/06 17:20:40 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,10 @@ static int	fill_words(char **result, char const *s, char c)
 		{
 			result[j] = allocate_word(s, c, &i);
 			if (!result[j])
-				return (free_allocated_words(result, j), 0);
+			{
+				free_allocated_words(result, j);
+				return (0);
+			}
 			j++;
 		}
 		else

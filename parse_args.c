@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 13:23:21 by aodeh             #+#    #+#             */
-/*   Updated: 2026/12/05 14:05:51 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/06 15:59:25 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,16 @@ static int	add_arg_node(char *arg, t_data *data, int *error)
 
 	val = ft_atoi(arg, error);
 	if (*error || has_duplicate(data->a, val))
-		return (*error = 1, 0);
+	{
+		*error = 1;
+		return (0);
+	}
 	node = ft_lstnew(val);
 	if (!node)
-		return (*error = 1, 0);
+	{
+		*error = 1;
+		return (0);
+	}
 	ft_lstadd_back(&data->a, node);
 	data->size_a++;
 	return (1);
@@ -91,6 +97,10 @@ int	parse_args(int argc, char **argv, t_data *data)
 	else
 		create_list(argv, data, i, &error);
 	if (error)
-		return (free_stack(&data->a), write(2, "Error\n", 6), -1);
+	{
+		free_stack(&data->a);
+		write(2, "Error\n", 6);
+		return (-1);
+	}
 	return (1);
 }

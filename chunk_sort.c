@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:04:19 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:27:00 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/06 17:23:50 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,8 @@ void	chunk_sort(t_data *ps)
 
 	if (!ps || ps->size_a < 2 || is_sorted(ps->a))
 		return ;
+	if (ps->size_a < 15)
+		return (simple_sort(ps));
 	if (ps->size_a <= 100)
 		range = 15;
 	else

@@ -6,7 +6,7 @@
 /*   By: aodeh <aodeh@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:20:00 by hkhashan          #+#    #+#             */
-/*   Updated: 2026/12/03 15:25:42 by aodeh            ###   ########.fr       */
+/*   Updated: 2026/12/06 18:08:18 by aodeh            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,27 +39,45 @@ static int	parse_sign(const char *nptr, int *i)
 	return (sign);
 }
 
+static int	scan_num(const char *nptr, int *i, int sign, int *error)
+{
+	long	num;
+	long	val;
+
+	num = 0;
+	while (nptr[*i])
+	{
+		if (nptr[*i] < '0' || nptr[*i] > '9')
+		{
+			*error = 1;
+			return (0);
+		}
+		num = (num * 10) + (nptr[*i] - '0');
+		val = num * sign;
+		if (val > INT_MAX || val < INT_MIN)
+		{
+			*error = 1;
+			return (0);
+		}
+		(*i)++;
+	}
+	return ((int)val);
+}
+
 int	ft_atoi(const char *nptr, int *error)
 {
-	int		i;
-	int		sign;
-	long	num;
+	int	i;
+	int	sign;
 
 	i = 0;
-	num = 0;
+	*error = 0;
 	sign = parse_sign(nptr, &i);
 	if (!nptr[i] || nptr[i] < '0' || nptr[i] > '9')
-		return (*error = 1, 0);
-	while (nptr[i])
 	{
-		if (nptr[i] < '0' || nptr[i] > '9')
-			return (*error = 1, 0);
-		num = (num * 10) + (nptr[i] - '0');
-		if ((num * sign) > INT_MAX || (num * sign) < INT_MIN)
-			return (*error = 1, 0);
-		i++;
+		*error = 1;
+		return (0);
 	}
-	return ((int)num * sign);
+	return (scan_num(nptr, &i, sign, error));
 }
 
 void	free_split(char **arr)
