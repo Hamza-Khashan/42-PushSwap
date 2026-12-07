@@ -48,8 +48,8 @@ cat bench.txt
 ---
 
 ## Team Contributions
-* **`hkhashan`**: Designed the core linked-list data structures (`t_list`, `t_data`, `t_bench`), implemented input parsing and validation (`ft_split`, `ft_atoi`, duplicate and overflow checks), built all 11 stack primitive and wrapper operations, and implemented the initial sorting routines (`sort_three`, `sort_five`, `simple_sort`, `chunk_sort`, `radix_sort`) and disorder calculation.
-* **`aodeh`**: Refactored and modularized the codebase to comply strictly with 42 Norminette standards ($\le 5$ functions per file, $\le 25$ lines per function), integrated CLI flag parsing (`--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`), implemented the `stderr` benchmark reporting module (`bench.c`), resolved edge-case bugs in double-stack operations and small-input radix routing, and authored project documentation.
+* **`hkhashan`**: Designed the core linked-list data structures (`t_list`, `t_data`, `t_bench`), implemented input parsing and validation (`ft_split`, `ft_atoi`, duplicate and overflow checks), built all 11 stack primitive and wrapper operations, and implemented the initial sorting routines (`sort_three`, `sort_five`, `simple_sort`, `radix_sort`) and disorder calculation.
+* **`aodeh`**: Refactored and modularized the codebase to comply strictly with 42 Norminette standards ($\le 5$ functions per file, $\le 25$ lines per function), integrated CLI flag parsing (`--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`), implemented the `stderr` benchmark reporting module (`bench.c`) and implemented the initial sorting routines (`chunk_sort`), resolved edge-case bugs in double-stack operations and small-input radix routing, and authored project documentation.
 
 ---
 
@@ -89,6 +89,5 @@ Disorder $D \in [0.0, 1.0]$ is computed prior to any stack moves as the ratio of
 AI assistance (Gemini) was used during development for the following specific tasks:
 * **Code Structure & Norminette Refactoring:** Splitting oversized source files and functions (`main.c`, `creat_list.c`, `sort_small.c`, `split.c`) into modular helper functions adhering to the 42 Norm ($\le 5$ functions per file, $\le 25$ lines per function).
 * **Code Review & Debugging:** Identifying edge-case bugs in double-stack operation guards (`op_ss`, `op_rr`, `op_rrr`), small-input handling in `radix_sort`, and `stdout` cleanliness.
-* **CLI Integration & Documentation:** Designing the `stderr` benchmark formatter (`bench.c`), strategy flag parser (`parse_args.c`), and structuring this `README.md`.
 
 All generated suggestions were reviewed, tested, and verified by both team members (`aodeh` and `hkhashan`).
